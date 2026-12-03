@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Partenaires et commanditaires | Citoyens en action</title>
+<style>
+
+/* ==================================
+   COULEURS ET STYLE GENERAL
+   (repris de la feuille style.css du site)
+================================== */
+
+:root {
+    --bourgogne: #781d43;
+    --rose: #d98ba8;
+    --rose-clair: #f8e8ee;
+    --blanc: #ffffff;
+    --texte: #393039;
+    --gris: #f5f2f3;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--blanc);
+    color: var(--texte);
+    line-height: 1.6;
+}
+
+/* ==================================
+   ENTETE ET NAVIGATION
+================================== */
+
+header {
+    background: var(--blanc);
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--bourgogne);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--rose);
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--bourgogne);
+    font-weight: bold;
+    font-size: 14px;
+    padding: 8px 2px;
+}
+
+nav a:hover {
+    color: var(--rose);
+}
+
+nav a.actif {
+    color: var(--rose);
+    border-bottom: 3px solid var(--rose);
+}
+
+.langue {
+    display: flex;
+    gap: 6px;
+}
+
+.langue button {
+    background: var(--rose-clair);
+    color: var(--bourgogne);
+    border: none;
+    padding: 9px 13px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    min-height: 36px;
+}
+
+/* ==================================
+   BANNIERE DE PAGE
+================================== */
+
+.page-banner {
+    background: var(--bourgogne);
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.page-banner h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+/* ==================================
+   BOUTONS
+================================== */
+
+.bouton {
+    display: inline-block;
+    background: var(--bourgogne);
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.bouton:hover {
+    background: var(--rose);
+}
+
+.secondaire {
+    background: var(--rose);
+    margin-left: 10px;
+}
+
+/* ==================================
+   SECTIONS
+================================== */
+
+.mission {
+    padding: 65px 10%;
+    text-align: center;
+}
+
+.mission h2 {
+    color: var(--bourgogne);
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.mission p {
+    max-width: 850px;
+    margin: auto;
+    font-size: 17px;
+}
+
+.contenu {
+    padding: 50px 8%;
+}
+
+.contenu h2 {
+    color: var(--bourgogne);
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+.contenu > p {
+    max-width: 850px;
+    margin-bottom: 10px;
+}
+
+/* ==================================
+   CARTES
+================================== */
+
+.cartes {
+    padding: 30px 0 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.carte {
+    background: var(--rose-clair);
+    padding: 28px;
+    border-radius: 12px;
+    text-align: center;
+    border-bottom: 5px solid var(--rose);
+}
+
+.carte h2,
+.carte h3 {
+    color: var(--bourgogne);
+    margin-bottom: 12px;
+}
+
+.carte p {
+    margin-bottom: 12px;
+}
+
+/* ==================================
+   PAGE PARTENAIRES : AJOUTS
+================================== */
+
+/* Monogramme rond a la place du logo de chaque partenaire */
+.logo-rond {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: var(--bourgogne);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 0 auto 16px;
+}
+
+.carte .categorie {
+    color: #6d5c66;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+/* Niveaux de commandite */
+.niveau-titre {
+    color: var(--bourgogne);
+    font-size: 21px;
+    margin: 35px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.niveau {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.niveau.or {
+    background: #f3d27a;
+    color: #6b4e00;
+}
+
+.niveau.argent {
+    background: #e2e2e2;
+    color: #4d4d4d;
+}
+
+.niveau.bronze {
+    background: #ecbd96;
+    color: #6e3d12;
+}
+
+.note-exemple {
+    max-width: 850px;
+    margin: 18px auto 0;
+    font-size: 13px;
+    color: #6d5c66;
+    font-style: italic;
+}
+
+/* ==================================
+   APPEL A L'ACTION
+================================== */
+
+.appel {
+    text-align: center;
+    padding: 65px 20px;
+    background: var(--rose-clair);
+}
+
+.appel h2 {
+    color: var(--bourgogne);
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.appel p {
+    max-width: 700px;
+    margin: auto;
+}
+
+/* ==================================
+   PIED DE PAGE
+================================== */
+
+footer {
+    background: var(--bourgogne);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+/* ==================================
+   VERSION MOBILE
+================================== */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .page-banner h1 {
+        font-size: 29px;
+    }
+
+    .secondaire {
+        margin-left: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="https://equipe1.citoyens-en-action.ca/index.html">
+        <span>♥</span> Citoyens en action
+    </a>
+
+    <nav>
+        <a href="https://equipe1.citoyens-en-action.ca/index.html">Accueil</a>
+        <a href="https://equipe1.citoyens-en-action.ca/implication.html">S'impliquer</a>
+        <a href="https://equipe1.citoyens-en-action.ca/activites.html">Activités</a>
+        <a href="https://equipe1.citoyens-en-action.ca/initiatives.html">Initiatives</a>
+        <a href="https://equipe1.citoyens-en-action.ca/equipe.html">Notre équipe</a>
+        <a href="#" class="actif" aria-current="page">Partenaires</a>
+        <a href="https://equipe1.citoyens-en-action.ca/contact.html">Contact</a>
+        <a href="https://equipe1.citoyens-en-action.ca/dons.html" class="don">Faire un don</a>
+    </nav>
+
+    <div class="langue">
+        <button type="button">FR</button>
+        <button type="button">EN</button>
+    </div>
+</header>
+
+<section class="page-banner">
+    <h1>Nos partenaires et commanditaires</h1>
+    <p>Des organisations qui croient, comme nous, en la force de la communauté.</p>
+</section>
+
+<section class="mission">
+    <h2>Un réseau de solidarité</h2>
+
+    <p>
+        Citoyens en action peut compter sur des partenaires et des
+        commanditaires engagés de la Montérégie. Leur soutien financier, matériel
+        et humain nous permet d'offrir nos activités gratuitement, de soutenir
+        nos bénévoles et d'aider toujours plus de citoyens. Merci à chacun d'eux !
+    </p>
+
+    <p class="note-exemple">
+        Page de démonstration : les partenaires et commanditaires présentés
+        ci-dessous sont des exemples fictifs, à remplacer par les vrais.
+    </p>
+</section>
+
+<section class="contenu">
+
+    <h2>Nos commanditaires</h2>
+
+    <p>
+        Ces entreprises et institutions soutiennent financièrement nos activités
+        et nos événements tout au long de l'année.
+    </p>
+
+    <h3 class="niveau-titre">Commanditaires <span class="niveau or">Or</span></h3>
+
+    <div class="cartes">
+
+        <div class="carte">
+            <div class="logo-rond" aria-hidden="true">D</div>
+            <h3>Caisse Desjardins de Longueuil</h3>
+            <p class="categorie">Institution financière</p>
+            <p>Partenaire financier principal de nos activités annuelles et de notre gala de reconnaissance des bénévoles.</p>
+        </div>
+
+        <div class="carte">
+            <div class="logo-rond" aria-hidden="true">VL</div>
+            <h3>Ville de Longueuil</h3>
+            <p class="categorie">Partenaire institutionnel</p>
+            <p>Nous prête des locaux et des équipements pour nos activités et soutient nos événements communautaires.</p>
+        </div>
+
+        <div class="carte">
+            <div class="logo-rond" aria-hidden="true">I</div>
+            <h3>IGA — Marché Girard</h3>
+            <p class="categorie">Alimentation</p>
+            <p>Fournit les denrées de nos collectes alimentaires et des collations pour nos bénévoles lors des grands événements.</p>
+        </div>
+
+    </div>
+
+    <h3 class="niveau-titre">Commanditaires <span class="niveau argent">Argent</span></h3>
+
+    <div class="cartes">
+
+        <div class="carte">
+            <div class="logo-rond" aria-hidden="true">JC</div>
+            <h3>Jean Coutu — Succursale Saint-Hubert</h3>
+            <p class="categorie">Pharmacie</p>
+            <p>Offre des trousses de premiers soins pour nos activités et des prix de présence pour nos tirages.</p>
+        </div>
+
+        <div class="carte">
+            <div class="logo-rond" aria-hidden="true">TH</div>
+            <h3>Tim Hortons — Boulevard Cousineau</h3>
+            <p class="categorie">Restauration</p>
+            <p>Offre le café et les collations lors de nos matinées de bénévolat et de nos corvées de nettoyage.</p>
+        </div>
+
+        <div class="carte">
+            <div class="logo-rond" aria-hidden="true">R</div>
+            <h3>Rona — Quincaillerie Lavoie</h3>
+            <p class="categorie">Matériaux et outils</p>
+            <p>Prête le matériel et les outils utilisés pour nos corvées d'embellissement des parcs et des quartiers.</p>
+        </div>
+
+    </div>
+
+    <h3 class="niveau-titre">Commanditaires <span class="niveau bronze">Bronze</span></h3>
+
+    <div class="cartes">
+
+        <div class="carte">
+            <div class="logo-rond" aria-hidden="true">F</div>
+            <h3>Boulangerie Le Fournil doré</h3>
+            <p class="categorie">Boulangerie</p>
+            <p>Donne ses pains invendus de la journée à nos distributions alimentaires hebdomadaires.</p>
+        </div>
+
+        <div class="carte">
+            <div class="logo-rond" aria-hidden="true">IE</div>
+            <h3>Imprimerie Express de Brossard</h3>
+            <p class="categorie">Imprimerie</p>
+            <p>Imprime gratuitement nos affiches, dépliants et programmes d'activités.</p>
+        </div>
+
+        <div class="carte">
+            <div class="logo-rond" aria-hidden="true">J</div>
+            <h3>Fleuriste Le Jardin fleuri</h3>
+            <p class="categorie">Fleuriste</p>
+            <p>Offre les fleurs qui décorent nos événements et nos cérémonies de remerciement.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="contenu">
+
+    <h2>Nos partenaires communautaires</h2>
+
+    <p>
+        Ces organismes du milieu communautaire et bénévole travaillent avec nous
+        chaque semaine pour mieux répondre aux besoins des citoyens.
+    </p>
+
+    <div class="cartes">
+
+        <div class="carte">
+            <div class="logo-rond" aria-hidden="true">MR</div>
+            <h3>Moisson Rive-Sud</h3>
+            <p class="categorie">Banque alimentaire</p>
+            <p>Nous approvisionne en denrées pour nos collectes et nos distributions alimentaires en Montérégie.</p>
+        </div>
+
+        <div class="carte">
+            <div class="logo-rond" aria-hidden="true">CAB</div>
+            <h3>Centre d'action bénévole de Longueuil</h3>
+            <p class="categorie">Action bénévole</p>
+            <p>Nous aide à recruter, à former et à accompagner nos bénévoles tout au long de l'année.</p>
+        </div>
+
+        <div class="carte">
+            <div class="logo-rond" aria-hidden="true">C</div>
+            <h3>Centraide du Grand Montréal</h3>
+            <p class="categorie">Financement communautaire</p>
+            <p>Soutient le financement de nos programmes d'entraide et de lutte contre la pauvreté.</p>
+        </div>
+
+        <div class="carte">
+            <div class="logo-rond" aria-hidden="true">MF</div>
+            <h3>Maison de la famille LeMoyne</h3>
+            <p class="categorie">Soutien aux familles</p>
+            <p>Collabore à nos activités pour les familles et réfère les parents qui ont besoin d'un coup de main.</p>
+        </div>
+
+        <div class="carte">
+            <div class="logo-rond" aria-hidden="true">ÉG</div>
+            <h3>École secondaire Gérard-Filion</h3>
+            <p class="categorie">Éducation</p>
+            <p>Mobilise ses élèves pour le bénévolat jeunesse lors de nos corvées et de nos collectes.</p>
+        </div>
+
+        <div class="carte">
+            <div class="logo-rond" aria-hidden="true">B</div>
+            <h3>Bibliothèque de Longueuil</h3>
+            <p class="categorie">Culture et citoyenneté</p>
+            <p>Accueille nos ateliers citoyens et nos rencontres interculturelles dans ses salles.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="contenu">
+
+    <h2>Devenir partenaire</h2>
+
+    <p>
+        Il y a plusieurs façons, pour une entreprise ou un organisme, de
+        s'associer à notre mission. En voici trois :
+    </p>
+
+    <div class="cartes">
+
+        <div class="carte">
+            <h3>♥ Soutien financier</h3>
+            <p>Commanditez une activité ou un événement, ou faites un don annuel qui soutient l'ensemble de nos programmes.</p>
+        </div>
+
+        <div class="carte">
+            <h3>♧ Biens et services</h3>
+            <p>Offrez des denrées, du matériel, des locaux ou vos services professionnels pour appuyer nos activités.</p>
+        </div>
+
+        <div class="carte">
+            <h3>♡ Bénévolat d'entreprise</h3>
+            <p>Mobilisez vos employés pour une journée d'entraide : corvée, collecte alimentaire ou accompagnement de citoyens.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="appel">
+    <h2>Votre organisation veut faire une différence ?</h2>
+
+    <p>
+        Joignez-vous à nos partenaires et commanditaires et contribuez,
+        vous aussi, à une communauté plus solidaire en Montérégie.
+    </p>
+
+    <a href="https://equipe1.citoyens-en-action.ca/contact.html" class="bouton">
+        Devenir partenaire
+    </a>
+
+    <a href="https://equipe1.citoyens-en-action.ca/dons.html" class="bouton secondaire">
+        Faire un don
+    </a>
+</section>
+
+<footer>
+    © 2026 Citoyens en action | Montérégie
+    <br>
+    Ensemble, nous faisons la différence.
+</footer>
+
+</body>
+</html>
